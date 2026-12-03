@@ -68,8 +68,6 @@ public class Assignment {
                 scores.set(i,score);
             }
         }
-
-
     }
 
 }
