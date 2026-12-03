@@ -25,6 +25,10 @@ public class Assignment {
         this.scores = new ArrayList<>();
     }
 
+    /**
+     * calculates the average of all the assignments
+     * @return the average of the total average of all assignments
+     */
     public double calcAssignmentAvg() {
         double sum = 0;
         for (int i = 0; i < scores.size(); i++) {
@@ -34,6 +38,9 @@ public class Assignment {
         return sum / scores.size();
     }
 
+    /**
+     * generates a random score for every student based on a random number generated
+     */
     public void generateRandomScore() {
         Random random = new Random();
         int score;

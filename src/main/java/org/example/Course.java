@@ -30,6 +30,10 @@ public class Course {
         this.registeredStudents = new ArrayList<>();
     }
 
+    /**
+     * checks if the assignments weight is valid or not
+     * @return true or false true if it is false if not
+     */
     public boolean isAssignmentWeightValid() {
 
         double total = 0;
@@ -41,6 +45,11 @@ public class Course {
         return Math.abs(total - 100) < 0.0001;
     }
 
+    /**
+     * registers a student
+     * @param student the student to be registered
+     * @return the true or false if the student is registered or not
+     */
     public boolean registerStudent(Student student) {
         if (registeredStudents.contains(student)) {
             return false;
@@ -55,6 +64,10 @@ public class Course {
         return true;
     }
 
+    /**
+     * calculates the students average Individual average
+     * @return the individual average of the student
+     */
     public int[] calcStudentsAverage() {
         int[] averages = new int[registeredStudents.size()];
 
@@ -77,6 +90,12 @@ public class Course {
         return averages;
     }
 
+    /**
+     * adds the weight and average
+     * @param assignmentName the name of the assignment
+     * @param weight the weight of the assignement
+     * @return returns the weight and the average
+     */
     public boolean addAssignment(String assignmentName, double weight) {
 
         Assignment assignment = new Assignment(Util.toTitleCase(assignmentName), weight);
@@ -90,6 +109,9 @@ public class Course {
         return true;
     }
 
+    /**
+     * generates random scores based on the random number selected
+     */
     public void generateScores() {
 
         for (Assignment assignment : assignments) {
@@ -99,6 +121,9 @@ public class Course {
         calcStudentsAverage();
     }
 
+    /**
+     * formatted displayed scores
+     */
     public void displayScores() {
 
         System.out.println("Course: " + courseName + "(" + courseId + ")");

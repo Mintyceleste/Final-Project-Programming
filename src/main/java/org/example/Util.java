@@ -2,6 +2,11 @@ package org.example;
 
 public class Util {
 
+    /**
+     * turns a word into title case format
+     * @param str the word wanting to be turned into title case
+     * @return the word in title case form
+     */
     public static String toTitleCase(String str) {
         String[] words = str.split(" ");
         String result = "";

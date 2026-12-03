@@ -33,6 +33,11 @@ public class Student {
         this.registeredCourses = new ArrayList<>();
     }
 
+    /**
+     * checks if their registered for a course or not
+     * @param course the course taken
+     * @return returns true or false if registered or not
+     */
     public boolean registerCourse(Course course) {
         if (registeredCourses.contains(course)) {
             return false;
@@ -50,6 +55,11 @@ public class Student {
         return true;
     }
 
+    /**
+     * checks if student has dropped a course or not
+     * @param course the course wanting to be dropped
+     * @return true if dropped false if not
+     */
     public boolean dropCourse(Course course) {
         if (!registeredCourses.contains(course)) {
             return false;

@@ -25,6 +25,11 @@ public class Department {
         }
     }
 
+    /**
+     * checks if the department name is valid if its empty or null its false
+     * @param departmentName the department name
+     * @return if its a valid department name or not
+     */
     public static boolean isDepartmentNameValid(String departmentName) {
         if (departmentName == null || departmentName.isEmpty()) {
             return false;
