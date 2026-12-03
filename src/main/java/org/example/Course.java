@@ -55,4 +55,82 @@ public class Course {
         return true;
     }
 
+    public int[] calcStudentsAverage() {
+        int[] averages = new int[registeredStudents.size()];
+
+        for (int i = 0; i < registeredStudents.size(); i++) {
+
+            double sum = 0;
+
+            for (Assignment assignment : assignments) {
+
+                Integer score = assignment.getScores().get(i);
+
+                if (score != null) {
+                    sum += score * assignment.getWeight() / 100;
+                }
+            }
+
+            averages[i] = (int) Math.round(sum);
+        }
+
+        return averages;
+    }
+
+    public boolean addAssignment(String assignmentName, double weight) {
+
+        Assignment assignment = new Assignment(Util.toTitleCase(assignmentName), weight);
+
+        for (int i = 0; i < registeredStudents.size(); i++) {
+            assignment.getScores().add(null);
+        }
+
+        assignments.add(assignment);
+
+        return true;
+    }
+
+    public void generateScores() {
+
+        for (Assignment assignment : assignments) {
+            assignment.generateRandomScore();
+        }
+
+        calcStudentsAverage();
+    }
+
+    public void displayScores() {
+
+        System.out.println("Course: " + courseName + "(" + courseId + ")");
+
+        System.out.printf("%-20s", "");
+
+        for (Assignment assignment : assignments) {
+            System.out.printf("%10s", assignment.getAssignmentName());
+        }
+
+        System.out.println();
+
+        for (int i = 0; i < registeredStudents.size(); i++) {
+
+            Student student = registeredStudents.get(i);
+
+            System.out.printf("%-20s", student.getStudentName());
+
+            for (Assignment assignment : assignments) {
+
+                Integer score = assignment.getScores().get(i);
+
+                System.out.printf("%-20s", "Average");
+
+                for (Assignment assignment : assignments) {
+                    System.out.printf("%10.0f",
+                            assignment.calcAssignmentAvg());
+                }
+
+            }
+            }
+
+    }
+
 }
