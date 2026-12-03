@@ -8,11 +8,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+@Getter
+@Setter
+@EqualsAndHashCode
 public class Assignment {
     private String assignmentId;
     private String assignmentName;
     private double weight;
-    private List<Integer> scores = new ArrayList<>();
+    private List<Integer> scores;
     private static int nextId = 1;
 
     public Assignment(String assignmentName, double weight) {
@@ -29,17 +32,6 @@ public class Assignment {
         }
 
         return sum / scores.size();
-    }
-
-    @Override
-    public String toString() {
-        final StringBuilder sb = new StringBuilder("Assignment{");
-        sb.append("assignmentId='").append(assignmentId).append('\'');
-        sb.append(", assignmentName='").append(assignmentName).append('\'');
-        sb.append(", weight=").append(weight);
-        sb.append(", scores=").append(scores);
-        sb.append('}');
-        return sb.toString();
     }
 
     public void generateRandomScore() {
@@ -70,4 +62,14 @@ public class Assignment {
         }
     }
 
+    @Override
+    public String toString() {
+        final StringBuilder sb = new StringBuilder("Assignment{");
+        sb.append("assignmentId='").append(assignmentId).append('\'');
+        sb.append(", assignmentName='").append(assignmentName).append('\'');
+        sb.append(", weight=").append(weight);
+        sb.append(", scores=").append(scores);
+        sb.append('}');
+        return sb.toString();
+    }
 }
