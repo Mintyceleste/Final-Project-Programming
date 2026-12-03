@@ -4,6 +4,7 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @EqualsAndHashCode
@@ -17,9 +18,73 @@ public class Student {
     private Department department;
     private List<Course> registeredCourses;
 
-    private int nextId = 1;
+    private static int nextId = 1;
 
     public enum Gender {
             MALE, FEMALE
     }
+
+    public Student(String studentName, Gender gender, Address address, Department department) {
+        this.studentId = String.format("S%05d", nextId++);
+        this.studentName = studentName;
+        this.gender = gender;
+        this.address = address;
+        this.department = department;
+        this.registeredCourses = new ArrayList<>();
+    }
+
+    public boolean registerCourse(Course course) {
+        if (registeredCourses.contains(course)) {
+            return false;
+        }
+
+        registeredCourses.add(course);
+        course.getRegisteredStudents().add(this);
+
+        for (int i = 0; i < course.getAssignments().size(); i++) {
+            course.g
+        course.getFinalScores().add(null);
+        }
+
+        return true;
+    }
+
+    public boolean dropCourse(Course course) {
+        if (!registeredCourses.contains(course)) {
+            return false;
+        }
+
+        registeredCourses.remove(course);
+        course.getRegisteredStudents().remove(this);
+
+        return true;
+    }
+
+    public String toSimplifiedString() {
+        return "Student{" +
+                "studentId='" + studentId + '\'' +
+                ", studentName='" + studentName + '\'' +
+                ", department='" + department.getDepartmentName() + '\'' +
+                '}';
+    }
+
+    @Override
+    public String toString() {
+        String message = "Student{" +
+                "studentId='" + studentId + '\'' +
+                ", studentName='" + studentName + '\'' +
+                ", gender='" + gender + '\'' +
+                ", address='" + address + '\'' +
+                ", department='" + department + '\'' +
+                ", registeredCourses='" + '[';
+
+        for (Course course : registeredCourses) {
+            message += course.toSimplifiedString() + ", ";
+        }
+
+        message += ']';
+
+        return message;
+    }
+
 }
