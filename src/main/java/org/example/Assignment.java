@@ -1,5 +1,9 @@
 package org.example;
 
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -9,9 +13,16 @@ public class Assignment {
     private String assignmentName;
     private double weight;
     private List<Integer> scores = new ArrayList<>();
-    private static int nextId;
+    private static int nextId = 1;
 
-    private double calcAssignmentAvg() {
+    public Assignment(String assignmentName, double weight) {
+        this.assignmentId = String.format("A%02d", nextId++);
+        this.assignmentName = assignmentName;
+        this.weight = weight;
+        this.scores = new ArrayList<>();
+    }
+
+    public double calcAssignmentAvg() {
         double sum = 0;
         for (int i = 0; i < scores.size(); i++) {
           sum += scores.get(i);
@@ -27,13 +38,11 @@ public class Assignment {
         sb.append(", assignmentName='").append(assignmentName).append('\'');
         sb.append(", weight=").append(weight);
         sb.append(", scores=").append(scores);
-        sb.append(", assignmentId=").append(assignmentId);
-        sb.append(", assignmentName=").append(assignmentName);
         sb.append('}');
         return sb.toString();
     }
 
-    private void generateRandomScore() {
+    public void generateRandomScore() {
         Random random = new Random();
         int score;
         for (int i = 0; i < scores.size(); i++) {
