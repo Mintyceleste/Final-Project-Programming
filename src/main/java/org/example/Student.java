@@ -41,10 +41,11 @@ public class Student {
         registeredCourses.add(course);
         course.getRegisteredStudents().add(this);
 
-        for (int i = 0; i < course.getAssignments().size(); i++) {
-            course.g
-        course.getFinalScores().add(null);
+        for (Assignment assignment : course.getAssignments()) {
+            assignment.getScores().add(null);
         }
+
+        course.getFinalScores().add(null);
 
         return true;
     }
