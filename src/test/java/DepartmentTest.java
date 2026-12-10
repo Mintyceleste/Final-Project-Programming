@@ -23,7 +23,7 @@ public class DepartmentTest {
     @Test
     void testSetDepartmentName_valid() {
         Department department = new Department("Computer Science");
-        department.setDepartmentName("Physics");
+        department.setDepartmentName("physics");
         String expected = "Physics";
         String result = department.getDepartmentName();
         Assertions.assertEquals(expected, result);
