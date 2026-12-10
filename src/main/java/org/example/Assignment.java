@@ -1,6 +1,5 @@
 package org.example;
 
-import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -10,7 +9,6 @@ import java.util.Random;
 
 @Getter
 @Setter
-@EqualsAndHashCode
 public class Assignment {
     private String assignmentId;
     private String assignmentName;
@@ -47,11 +45,11 @@ public class Assignment {
         for (int i = 0; i < scores.size(); i++) {
             int number = random.nextInt(0,11);
             if (number == 0) {
-                score = random.nextInt(0,61);
+                score = random.nextInt(0,60);
                 scores.set(i,score);
             }
             if (number == 1 || number == 2) {
-                score = random.nextInt(60,71);
+                score = random.nextInt(60,70);
                 scores.set(i,score);
             }
             if (number == 3 || number == 4) {
@@ -59,7 +57,7 @@ public class Assignment {
                 scores.set(i,score);
             }
             if (number == 5 || number == 6 || number == 7 || number == 8) {
-                score = random.nextInt(80,91);
+                score = random.nextInt(80,90);
                 scores.set(i,score);
             }
             if (number == 9 || number == 10) {
@@ -75,7 +73,6 @@ public class Assignment {
         sb.append("assignmentId='").append(assignmentId).append('\'');
         sb.append(", assignmentName='").append(assignmentName).append('\'');
         sb.append(", weight=").append(weight);
-        sb.append(", scores=").append(scores);
         sb.append('}');
         return sb.toString();
     }
