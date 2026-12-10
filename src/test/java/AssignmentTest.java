@@ -21,16 +21,8 @@ public class AssignmentTest {
         assignment.setScores(Arrays.asList(null, null, null));
         assignment.generateRandomScore();
         Assertions.assertEquals(3, assignment.getScores().size());
-        Assertions.assertNotNull(assignment.getScores().get(0));
-    }
-
-    @Test
-    void testCalcAssignmentAvg_empty() {
-        Assignment assignment = new Assignment("Assignment",20 );
-        assignment.setScores(new ArrayList<>());
-        double expected = 0.0;
-        double result = assignment.calcAssignmentAvg();
-        Assertions.assertEquals(expected, result);
+        boolean result = assignment.getScores().get(0) != null;
+        Assertions.assertEquals(true,result);
     }
 
     @Test

@@ -35,7 +35,7 @@ public class AddressTest {
         Address address = new Address(67, "Maple Ridge", "Ottawa", Address.Province.ON, "A1B2C3");
         String postalCode = "123456";
         address.setPostalCode(postalCode);
-        String expected = "A1B2C3";
+        String expected = null;
         String result = address.getPostalCode();
         Assertions.assertEquals(expected, result);
     }

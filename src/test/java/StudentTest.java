@@ -2,8 +2,12 @@ import org.example.Course;
 import org.example.Student;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.example.Address;
+import org.example.Department;
 
 public class StudentTest {
+    Address address = new Address(67, "Maple Ridge", "Ottawa", Address.Province.ON, "K7L3N6");
+    Department department = new Department("Computer Science");
 
     @Test
     void testRegisterCourse_valid() {
@@ -40,6 +44,16 @@ public class StudentTest {
         Course course = new Course("Calculus 2", 3.0, department);
         boolean expected = false;
         boolean result = student.dropCourse(course);
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    void testSetStudentName_valid() {
+        Student student = new Student("Mike Junior",
+        Student.Gender.MALE, address, department);
+        student.setStudentName("Peter Junior");
+        String expected = "Peter Junior";
+        String result = student.getStudentName();
         Assertions.assertEquals(expected, result);
     }
 }

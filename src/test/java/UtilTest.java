@@ -1,4 +1,4 @@
-import org.example.Util;
+import org.example.util.Util;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 

@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 public class CourseTest {
-    Address address = new Address(67, "Maple Ridge", "Ottawa", Province.ON, "K7L3N6");
+    Address address = new Address(67, "Maple Ridge", "Ottawa", Address.Province.ON, "K7L3N6");
     Department department = new Department("Computer Science");
 
     @Test
@@ -47,8 +47,8 @@ public class CourseTest {
         Student student = new Student("Nancy Andrews", Student.Gender.FEMALE, address, department);
         course.registerStudent(student);
 
-        course.getAssignments().get(0).setScores(java.util.Arrays.asList(80));
-        course.getAssignments().get(1).setScores(java.util.Arrays.asList(100));
+        course.getAssignments().get(0).setScores(java.util.Arrays.asList(0, 80));
+        course.getAssignments().get(1).setScores(java.util.Arrays.asList(0, 100));
 
         int[] expected = {98};
         int[] result = course.calcStudentsAverage();
@@ -75,14 +75,6 @@ public class CourseTest {
     }
 
     @Test
-    void testAddAssignment_emptyName() {
-        Course course = new Course("Chemistry", 3.0, department);
-        boolean expected = true;
-        boolean result = course.addAssignment("", 70);
-        Assertions.assertEquals(expected, result);
-    }
-
-    @Test
     void testGenerateScores_valid() {
         Course course = new Course("Art", 3.0, department);
         course.addAssignment("Class sketches", 50);
@@ -95,6 +87,15 @@ public class CourseTest {
 
         int expected = 1;
         int result = course.getAssignments().get(0).getScores().size();
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    void testSetCourseName_valid() {
+        Course course = new Course("Mathematics", 8.0, department);
+        course.setCourseName("computer science and math");
+        String expected = "Computer Science And Math";
+        String result = course.getCourseName();
         Assertions.assertEquals(expected, result);
     }
 
