@@ -3,6 +3,7 @@ package org.example;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
+import org.example.util.Util;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,8 +26,8 @@ public class Student {
     }
 
     public Student(String studentName, Gender gender, Address address, Department department) {
-        this.studentId = String.format("S%05d", nextId++);
-        this.studentName = studentName;
+        this.studentId = String.format("S%06d", nextId++);
+        this.studentName = Util.toTitleCase(studentName);
         this.gender = gender;
         this.address = address;
         this.department = department;
@@ -65,9 +66,16 @@ public class Student {
             return false;
         }
 
+        int index = course.getRegisteredStudents().indexOf(this);
+
         registeredCourses.remove(course);
         course.getRegisteredStudents().remove(this);
 
+        for (Assignment assignment : course.getAssignments()) {
+            assignment.getScores().remove(index);
+        }
+
+        course.getFinalScores().remove(index);
         return true;
     }
 
@@ -85,17 +93,24 @@ public class Student {
                 "studentId='" + studentId + '\'' +
                 ", studentName='" + studentName + '\'' +
                 ", gender='" + gender + '\'' +
-                ", address='" + address + '\'' +
-                ", department='" + department + '\'' +
-                ", registeredCourses='" + '[';
+                ", address=" + address +
+                ", department=" + department +
+                ", registeredCourses=[";
 
         for (Course course : registeredCourses) {
-            message += course.toSimplifiedString() + ", ";
+            message += "Course{" +
+                    "courseId='" + course.getCourseId() + '\'' +
+                    ", courseName='" + course.getCourseName() + '\'' +
+                    ", department='" + course.getDepartment().getDepartmentName() + '\'' +
+                    "}, ";
         }
 
-        message += ']';
+        message += "]}";
 
         return message;
     }
 
+    public void setStudentName(String studentName) {
+        this.studentName = Util.toTitleCase(studentName);
+    }
 }
