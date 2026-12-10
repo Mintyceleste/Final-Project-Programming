@@ -3,6 +3,7 @@ package org.example;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
+import org.example.util.Util;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -28,6 +29,7 @@ public class Course {
         this.department = department;
         this.assignments = new ArrayList<>();
         this.registeredStudents = new ArrayList<>();
+        this.finalScores = new ArrayList<>();
     }
 
     /**
@@ -61,6 +63,7 @@ public class Course {
             assignment.getScores().add(null);
         }
 
+        finalScores.add(null);
         return true;
     }
 
@@ -118,7 +121,11 @@ public class Course {
             assignment.generateRandomScore();
         }
 
-        calcStudentsAverage();
+        int[] average = calcStudentsAverage();
+
+        for (int i = 0; i < average.length; i++ ) {
+            finalScores.set(i, (double) average[i]);
+        }
     }
 
     /**
@@ -134,7 +141,7 @@ public class Course {
             System.out.printf("%10s", assignment.getAssignmentName());
         }
 
-        System.out.println();
+        System.out.printf("%10s%n", "Final score");
 
         for (int i = 0; i < registeredStudents.size(); i++) {
 
@@ -143,16 +150,20 @@ public class Course {
             System.out.printf("%-20s", student.getStudentName());
 
             for (Assignment assignment : assignments) {
+                System.out.printf("%10s", assignment.getScores().get(i));
 
-                Integer score = assignment.getScores().get(i);
-
+            }
                 System.out.printf("%-20s", "Average");
 
                 for (Assignment assignment : assignments) {
-                    System.out.printf("%10.0f",
-                            assignment.calcAssignmentAvg());
+                    System.out.printf("%10.0f", assignment.calcAssignmentAvg());
                 }
-
             }
-
+            System.out.println();
         }
+
+    public void setCourseName(String courseName) {
+        this.courseName = Util.toTitleCase(courseName);
+    }
+}
+
