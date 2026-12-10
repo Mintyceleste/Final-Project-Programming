@@ -25,7 +25,7 @@ public class Address {
      * @param postalCode the input postalCode
      * @return true or false if it is a postal code or not
      */
-  static boolean isPostalCodeValid(String postalCode) {
+  public static boolean isPostalCodeValid(String postalCode) {
       if (postalCode == null || postalCode.length() != 6) {
           return false;
       }
