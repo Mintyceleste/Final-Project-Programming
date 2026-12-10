@@ -101,7 +101,7 @@ public class Course {
      */
     public boolean addAssignment(String assignmentName, double weight) {
 
-        Assignment assignment = new Assignment(Util.toTitleCase(assignmentName), weight);
+        Assignment assignment = new Assignment(assignmentName, weight);
 
         for (int i = 0; i < registeredStudents.size(); i++) {
             assignment.getScores().add(null);
@@ -161,7 +161,33 @@ public class Course {
             }
             System.out.println();
         }
+    public String toSimplifiedString() {
+        return "Course{" +
+                "courseId='" + courseId + '\'' +
+                ", courseName='" + courseName + '\'' +
+                ", credits=" + credits +
+                ", department='" + department.getDepartmentName() + '\'' +
+                '}';
+    }
+    @Override
+    public String toString() {
+        String message = "Course{" +
+                "courseId='" + courseId + '\'' +
+                ", courseName='" + courseName + '\'' +
+                ", credits=" + credits +
+                ", department='" + department.getDepartmentName() + '\'' +
+                ", assignments=" + assignments +
+                ", registeredStudents=[";
 
+        for (Student student : registeredStudents) {
+            message += student.toSimplifiedString() + ", ";
+        }
+
+        message += "], assignmentWeightValid=" +
+                isAssignmentWeightValid() + "}";
+
+        return message;
+    }
     public void setCourseName(String courseName) {
         this.courseName = Util.toTitleCase(courseName);
     }
