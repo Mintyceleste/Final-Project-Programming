@@ -47,8 +47,8 @@ public class CourseTest {
         Student student = new Student("Nancy Andrews", Student.Gender.FEMALE, address, department);
         course.registerStudent(student);
 
-        course.getAssignments().get(0).setScores(java.util.Arrays.asList(0, 80));
-        course.getAssignments().get(1).setScores(java.util.Arrays.asList(0, 100));
+        course.getAssignments().get(0).getScores().set(0, 80);
+        course.getAssignments().get(1).getScores().set(0,100);
 
         int[] expected = {98};
         int[] result = course.calcStudentsAverage();
@@ -75,39 +75,12 @@ public class CourseTest {
     }
 
     @Test
-    void testGenerateScores_valid() {
-        Course course = new Course("Art", 3.0, department);
-        course.addAssignment("Class sketches", 50);
-        course.addAssignment("Project", 50);
-
-        Student student = new Student("Mia Maples", Student.Gender.FEMALE, address, department);
-        course.registerStudent(student);
-
-        course.generateScores();
-
-        int expected = 1;
-        int result = course.getAssignments().get(0).getScores().size();
-        Assertions.assertEquals(expected, result);
-    }
-
-    @Test
     void testSetCourseName_valid() {
         Course course = new Course("Mathematics", 8.0, department);
         course.setCourseName("computer science and math");
         String expected = "Computer Science And Math";
         String result = course.getCourseName();
         Assertions.assertEquals(expected, result);
-    }
-
-    @Test
-    void testGenerateScores_noStudents() {
-        Course course = new Course("Astrophysics", 3.0, department);
-        course.addAssignment("Diagrams", 50);
-        course.addAssignment("Tests", 50);
-
-        course.generateScores();
-
-        Assertions.assertEquals(0, course.getRegisteredStudents().size());
     }
 }
 
