@@ -20,10 +20,20 @@ public class CourseTest {
     }
 
     @Test
-    void testIsAssignmentWeightValid_invalid() {
+    void testIsAssignmentWeightValid_invalid_underWeight() {
         Course course = new Course("Calculus", 3.5, department);
         course.addAssignment("Quiz", 15);
         course.addAssignment("exam1", 20);
+        boolean expected = false;
+        boolean result = course.isAssignmentWeightValid();
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    void testIsAssignmentWeightValid_invalid_overWeight() {
+        Course course = new Course("Calculus2", 3.5, department);
+        course.addAssignment("Exam", 90);
+        course.addAssignment("Midterm", 50);
         boolean expected = false;
         boolean result = course.isAssignmentWeightValid();
         Assertions.assertEquals(expected, result);

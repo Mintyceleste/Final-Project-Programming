@@ -13,4 +13,23 @@ public class AssignmentTest {
         double result = assignment.calcAssignmentAvg();
         Assertions.assertEquals(expected, result);
     }
+
+    @Test
+    void testCalcAssignmentAvg_largeNum() {
+        Assignment assignment = new Assignment("Exam", 50);
+        assignment.setScores(Arrays.asList(100, 100, 100));
+        double expected = (100 + 100 + 100) / 3.0;
+        double result = assignment.calcAssignmentAvg();
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    void testCalcAssignmentAvg_zero() {
+        Assignment assignment = new Assignment("Exam", 50);
+        assignment.setScores(Arrays.asList(0, 0, 0));
+        double expected = (0 + 0 + 0) / 3.0;
+        double result = assignment.calcAssignmentAvg();
+        Assertions.assertEquals(expected, result);
+    }
+
 }

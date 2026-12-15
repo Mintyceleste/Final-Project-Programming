@@ -21,6 +21,14 @@ public class DepartmentTest {
     }
 
     @Test
+    void testIsDepartmentNameValid_empty() {
+        String departmentName = "";
+        boolean expected = false;
+        boolean result = Department.isDepartmentNameValid(departmentName);
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
     void testSetDepartmentName_valid() {
         Department department = new Department("Computer Science");
         department.setDepartmentName("physics");
@@ -33,6 +41,15 @@ public class DepartmentTest {
     void testSetDepartmentName_invalid() {
         Department department = new Department("Mathematics");
         department.setDepartmentName("Programming23");
+        String expected = "Mathematics";
+        String result = department.getDepartmentName();
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    void testSetDepartmentName_invalid_specialChar() {
+        Department department = new Department("Mathematics");
+        department.setDepartmentName("MATH!!!!");
         String expected = "Mathematics";
         String result = department.getDepartmentName();
         Assertions.assertEquals(expected, result);

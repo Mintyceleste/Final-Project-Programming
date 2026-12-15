@@ -19,7 +19,7 @@ public class StudentTest {
     }
 
     @Test
-    void testRegisterCourse_duplicate() {
+    void testRegisterCourse_double() {
         Student student = new Student("Sara Parker", Student.Gender.FEMALE, address, department);
         Course course = new Course("Physics", 3.0, department);
         student.registerCourse(course);
@@ -51,7 +51,7 @@ public class StudentTest {
     void testSetStudentName_valid() {
         Student student = new Student("Mike Junior",
         Student.Gender.MALE, address, department);
-        student.setStudentName("Peter Junior");
+        student.setStudentName("peter junior");
         String expected = "Peter Junior";
         String result = student.getStudentName();
         Assertions.assertEquals(expected, result);

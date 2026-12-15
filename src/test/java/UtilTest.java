@@ -20,4 +20,22 @@ public class UtilTest {
 
         Assertions.assertEquals(expected, result);
     }
+    @Test
+    void testToTitleCase_mixedUpperLowerCase() {
+        String str = "Yay I aM dOnE sCHOOL";
+        String expected = "Yay I Am Done School";
+        String result = Util.toTitleCase(str);
+
+        Assertions.assertEquals(expected, result);
+    }
+
+    @Test
+    void testToTitleCase_upperCase() {
+        String str = "I WANT FOOD";
+        String expected = "I Want Food";
+        String result = Util.toTitleCase(str);
+
+        Assertions.assertEquals(expected, result);
+    }
+
 }
