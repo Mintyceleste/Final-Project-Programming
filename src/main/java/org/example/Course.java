@@ -100,7 +100,6 @@ public class Course {
      * @return returns the weight and the average
      */
     public boolean addAssignment(String assignmentName, double weight) {
-
         Assignment assignment = new Assignment(assignmentName, weight);
 
         for (int i = 0; i < registeredStudents.size(); i++) {
@@ -116,7 +115,6 @@ public class Course {
      * generates random scores based on the random number selected
      */
     public void generateScores() {
-
         for (Assignment assignment : assignments) {
             assignment.generateRandomScore();
         }
@@ -132,35 +130,40 @@ public class Course {
      * formatted displayed scores
      */
     public void displayScores() {
-
         System.out.println("Course: " + courseName + "(" + courseId + ")");
 
-        System.out.printf("%-20s", "");
+        System.out.printf("%-25s", "");
 
         for (Assignment assignment : assignments) {
-            System.out.printf("%10s", assignment.getAssignmentName());
+           String name = assignment.getAssignmentName();
+            System.out.printf("%18s", name);
         }
 
-        System.out.printf("%10s%n", "Final score");
+        System.out.printf("%18s%n", "Final score");
 
         for (int i = 0; i < registeredStudents.size(); i++) {
-
             Student student = registeredStudents.get(i);
+            String studentName = student.getStudentName();
 
-            System.out.printf("%-20s", student.getStudentName());
+            System.out.printf("%-25s", studentName);
 
             for (Assignment assignment : assignments) {
-                System.out.printf("%10s", assignment.getScores().get(i));
-
+                Integer score = assignment.getScores().get(i);
+                System.out.printf("%18s", score);
             }
-                System.out.printf("%-20s", "Average");
 
-                for (Assignment assignment : assignments) {
-                    System.out.printf("%10.0f", assignment.calcAssignmentAvg());
-                }
+            Double finalScore = finalScores.get(i);
+            System.out.printf("%18.0f%n", finalScore);
             }
+
+        for (Assignment assignment : assignments) {
+            double average = assignment.calcAssignmentAvg();
+            System.out.printf("%18.0f", average);
+        }
+
             System.out.println();
         }
+
     public String toSimplifiedString() {
         return "Course{" +
                 "courseId='" + courseId + '\'' +
@@ -169,6 +172,7 @@ public class Course {
                 ", department='" + department.getDepartmentName() + '\'' +
                 '}';
     }
+
     @Override
     public String toString() {
         String message = "Course{" +
@@ -188,6 +192,7 @@ public class Course {
 
         return message;
     }
+
     public void setCourseName(String courseName) {
         this.courseName = Util.toTitleCase(courseName);
     }
