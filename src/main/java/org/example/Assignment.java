@@ -24,7 +24,7 @@ public class Assignment {
     }
 
     /**
-     * calculates the average of all the assignments
+     * calculates the average of all the student scores for the assignments
      * @return the average of the total average of all assignments
      */
     public double calcAssignmentAvg() {

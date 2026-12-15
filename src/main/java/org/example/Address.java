@@ -21,9 +21,9 @@ public class Address {
   }
 
     /**
-     * checks if postal code is valid of length 6 and is either a digit or a number
+     * for postal code to be valid it must have six alternating letters and digits and must be exactly length of 6
      * @param postalCode the input postalCode
-     * @return true or false if it is a postal code or not
+     * @return true or false if it is a valid postal code or not
      */
   public static boolean isPostalCodeValid(String postalCode) {
       if (postalCode == null || postalCode.length() != 6) {

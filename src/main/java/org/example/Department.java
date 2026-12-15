@@ -42,6 +42,10 @@ public class Department {
         return true;
     }
 
+    /**
+     *updates the department name in titlecase form if its valid
+     * @param departmentName the name of the department
+     */
     public void setDepartmentName(String departmentName) {
         if (isDepartmentNameValid(departmentName)) {
             this.departmentName = Util.toTitleCase(departmentName);

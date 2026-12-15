@@ -33,7 +33,7 @@ public class Course {
     }
 
     /**
-     * checks if the assignments weight is valid or not
+     * checks if the assignments weight is valid or not weight must be 100%
      * @return true or false true if it is false if not
      */
     public boolean isAssignmentWeightValid() {
@@ -68,8 +68,8 @@ public class Course {
     }
 
     /**
-     * calculates the students average Individual average
-     * @return the individual average of the student
+     * calculates the students wieghted average Individual average
+     * @return the individual weighted average of the student
      */
     public int[] calcStudentsAverage() {
         int[] averages = new int[registeredStudents.size()];
@@ -94,10 +94,10 @@ public class Course {
     }
 
     /**
-     * adds the weight and average
+     * adds a new assignment to the course
      * @param assignmentName the name of the assignment
      * @param weight the weight of the assignement
-     * @return returns the weight and the average
+     * @return returns true
      */
     public boolean addAssignment(String assignmentName, double weight) {
         Assignment assignment = new Assignment(assignmentName, weight);
@@ -112,7 +112,7 @@ public class Course {
     }
 
     /**
-     * generates random scores based on the random number selected
+     * generates assignment scores and calculates each students final score
      */
     public void generateScores() {
         for (Assignment assignment : assignments) {
@@ -193,6 +193,10 @@ public class Course {
         return message;
     }
 
+    /**
+     * updates the course name in title case format
+     * @param courseName
+     */
     public void setCourseName(String courseName) {
         this.courseName = Util.toTitleCase(courseName);
     }

@@ -35,7 +35,7 @@ public class Student {
     }
 
     /**
-     * checks if their registered for a course or not
+     * checks if their registered for a course or not and registers them only if they are not in that course already
      * @param course the course taken
      * @return returns true or false if registered or not
      */
@@ -57,7 +57,7 @@ public class Student {
     }
 
     /**
-     * checks if student has dropped a course or not
+     * removes a registered course from student and removes the student from the course
      * @param course the course wanting to be dropped
      * @return true if dropped false if not
      */
@@ -110,6 +110,10 @@ public class Student {
         return message;
     }
 
+    /**
+     * Updates the student name in title case format
+     * @param studentName the name of the student
+     */
     public void setStudentName(String studentName) {
         this.studentName = Util.toTitleCase(studentName);
     }
