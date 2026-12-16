@@ -35,9 +35,11 @@ public class Address {
                   return false;
               }
           } else {
-              if (!Character.isDigit(postalCode.charAt(i))) {
-                  return false;
-              }
+             char characterPostal = postalCode.charAt(i);
+
+             if (characterPostal < '0' || characterPostal > '9') {
+                 return false;
+             }
           }
       }
 

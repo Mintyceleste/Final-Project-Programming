@@ -37,7 +37,6 @@ public class Course {
      * @return true or false true if it is false if not
      */
     public boolean isAssignmentWeightValid() {
-
         double total = 0;
 
         for (Assignment assignment : assignments) {
